@@ -13,6 +13,15 @@ return new class extends Migration
     {
         Schema::create('aset_inventaris', function (Blueprint $table) {
             $table->id();
+
+            $table->string('nama_aset');
+            $table->string('jenis_aset');
+            $table->integer('jumlah');
+            $table->string('kondisi');
+            $table->date('tanggal_perolehan')->nullable();
+            $table->string('sumber_dana')->nullable();
+            $table->string('lokasi')->nullable();
+
             $table->timestamps();
         });
     }

@@ -13,10 +13,39 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+
+            // Data akun
+            $table->string('username')->unique();
             $table->string('password');
+            $table->string('role');
+
+            // Data identitas warga
+            $table->string('nik')->unique();
+            $table->string('no_kk');
+            $table->string('nama_lengkap');
+
+            $table->string('tempat_lahir')->nullable();
+            $table->date('tanggal_lahir')->nullable();
+            $table->string('jenis_kelamin')->nullable();
+            $table->string('agama')->nullable();
+
+            // Data pribadi
+            $table->string('status_perkawinan')->nullable();
+            $table->string('pekerjaan')->nullable();
+            $table->string('pendidikan_terakhir')->nullable();
+
+            // Data kontak
+            $table->string('no_hp')->nullable();
+            $table->string('email')->nullable()->unique();
+            $table->text('alamat')->nullable();
+
+            // Data status warga
+            $table->string('status_warga')->nullable();
+            $table->date('tanggal_masuk')->nullable();
+            $table->date('tanggal_keluar')->nullable();
+
+            // Fitur autentikasi Laravel
+            $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('pengumuman', function (Blueprint $table) {
             $table->id();
+
+            $table->string('judul_pengumuman');
+            $table->text('isi_pengumuman');
+            $table->date('tanggal_dibuat');
+            $table->string('jenis_pengumuman')->nullable();
+
             $table->timestamps();
         });
     }

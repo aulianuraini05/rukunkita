@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('aspirasi', function (Blueprint $table) {
             $table->id();
+
+            $table->string('judul_aspirasi');
+            $table->text('isi_aspirasi');
+            $table->string('kategori');
+            $table->date('tanggal_pengajuan');
+            $table->string('status_aspirasi')->default('menunggu');
+
             $table->timestamps();
         });
     }

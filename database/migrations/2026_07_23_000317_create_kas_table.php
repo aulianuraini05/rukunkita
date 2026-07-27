@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('kas', function (Blueprint $table) {
             $table->id();
+
+            $table->string('jenis_transaksi');
+            $table->date('tanggal_transaksi');
+            $table->string('kategori');
+            $table->decimal('jumlah', 15, 2);
+            $table->text('tujuan')->nullable();
+            $table->text('keterangan')->nullable();
+
             $table->timestamps();
         });
     }

@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('pasarwarga', function (Blueprint $table) {
             $table->id();
+
+            $table->string('nama_produk');
+            $table->string('kategori');
+            $table->string('status_produk');
+            $table->date('tanggal_diposting');
+            $table->string('foto_produk')->nullable();
+            $table->integer('stok');
+            $table->text('deskripsi')->nullable();
+            $table->decimal('harga', 15, 2);
+
             $table->timestamps();
         });
     }

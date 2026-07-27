@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('surat', function (Blueprint $table) {
             $table->id();
+
+            $table->string('nomor_surat')->unique();
+            $table->string('jenis_surat');
+            $table->date('tanggal_pengajuan');
+            $table->date('tanggal_surat')->nullable();
+            $table->text('tujuan')->nullable();
+            $table->string('status_surat')->default('menunggu');
+
             $table->timestamps();
         });
     }
